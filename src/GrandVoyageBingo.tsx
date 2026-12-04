@@ -66,8 +66,9 @@ export default function GrandVoyageBingo() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_42%,rgba(49,114,169,.28),transparent_28%),linear-gradient(180deg,#0d3767_0%,#08264b_55%,#041326_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 opacity-50 bg-[linear-gradient(175deg,transparent_0_30%,#0b5480_31_43%,#082f52_44_57%,#061e38_58%)]" />
 
-      <main className="relative z-10 min-h-screen p-6 lg:p-10 grid grid-cols-12 gap-6">
-        <section className="col-span-12 lg:col-span-3 flex flex-col justify-between">
+      {/* 中央のボールは 410px 固定。右の航海記録を広げて遠くからも読めるようにする */}
+      <main className="relative z-10 min-h-screen p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_480px_minmax(0,1.5fr)] gap-6">
+        <section className="flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 text-[#d9b76a] uppercase tracking-[.28em] text-xs">
               <Compass className="size-5" /> Year End Party 2026
@@ -84,7 +85,7 @@ export default function GrandVoyageBingo() {
           </div>
         </section>
 
-        <section className="col-span-12 lg:col-span-6 flex flex-col items-center justify-center">
+        <section className="flex flex-col items-center justify-center">
           <div className="uppercase tracking-[.35em] text-xs text-blue-100/70 mb-4">Bingo Number</div>
           <motion.div
             animate={{ rotate: rolling ? 360 : 0 }}
@@ -106,29 +107,29 @@ export default function GrandVoyageBingo() {
           </Button>
 
           <div className="mt-7 w-full max-w-xl rounded-2xl border border-white/15 bg-white/[.08] p-4 backdrop-blur-sm">
-            <div className="text-center text-[10px] uppercase tracking-[.3em] text-blue-100/65 mb-3">Recent Numbers</div>
-            <div className="flex justify-center gap-3 flex-wrap min-h-12">
+            <div className="text-center text-sm uppercase tracking-[.3em] text-blue-100/80 mb-3">Recent Numbers</div>
+            <div className="flex justify-center gap-3 flex-wrap min-h-20">
               {called.slice(-5).reverse().map((n, i) => (
-                <div key={n} className={`size-11 rounded-full grid place-items-center border ${i===0 ? "bg-[#d5b168] border-[#e9ce91] text-[#061a33]" : "bg-white/10 border-white/20"} font-semibold`}>{n}</div>
+                <div key={n} className={`size-16 lg:size-20 rounded-full grid place-items-center border-2 ${i===0 ? "bg-[#d5b168] border-[#e9ce91] text-[#061a33]" : "bg-white/10 border-white/20"} text-3xl lg:text-4xl font-bold`}>{n}</div>
               ))}
-              {called.length === 0 && <span className="text-sm text-blue-100/40 py-3">抽選を開始してください</span>}
+              {called.length === 0 && <span className="text-xl text-blue-100/60 py-3">抽選を開始してください</span>}
             </div>
           </div>
         </section>
 
-        <section className="col-span-12 lg:col-span-3 flex flex-col">
-          <div className="rounded-2xl border border-white/15 bg-white/[.07] p-5 backdrop-blur-sm flex-1 max-h-[72vh] overflow-auto">
+        <section className="flex flex-col">
+          <div className="rounded-2xl border border-white/15 bg-white/[.07] p-5 backdrop-blur-sm flex-1 max-h-[calc(100vh-4rem)] overflow-auto">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <div className="text-[10px] uppercase tracking-[.26em] text-blue-100/60">Called Numbers</div>
-                <div className="font-serif text-2xl mt-1">航海記録</div>
+                <div className="text-sm uppercase tracking-[.26em] text-blue-100/80">Called Numbers</div>
+                <div className="font-serif text-4xl mt-1">航海記録</div>
               </div>
-              <div className="text-[#d5b168] font-semibold">{called.length}/{MAX}</div>
+              <div className="text-[#d5b168] text-3xl font-semibold">{called.length}/{MAX}</div>
             </div>
             <div className="grid grid-cols-5 gap-2">
               {Array.from({ length: MAX }, (_, i) => i + 1).map((n) => {
                 const hit = called.includes(n);
-                return <div key={n} className={`aspect-square rounded-lg grid place-items-center text-sm border ${hit ? "bg-[#d5b168] border-[#e9ce91] text-[#061a33] font-bold" : "bg-black/10 border-white/10 text-white/35"}`}>{n}</div>;
+                return <div key={n} className={`h-12 rounded-lg grid place-items-center text-2xl border-2 ${hit ? "bg-[#d5b168] border-[#e9ce91] text-[#061a33] font-bold" : "bg-black/10 border-white/15 text-white/50"}`}>{n}</div>;
               })}
             </div>
           </div>
